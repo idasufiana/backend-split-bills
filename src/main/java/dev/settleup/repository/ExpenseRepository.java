@@ -13,9 +13,6 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
     List<Expense> findByGroupIdOrderByIdAsc(Long groupId);
 
     @EntityGraph(attributePaths = {"paidBy", "shares", "shares.participant"})
-    List<Expense> findByGroupIdAndVoidedAtIsNullOrderByIdAsc(Long groupId);
-
-    @EntityGraph(attributePaths = {"paidBy", "shares", "shares.participant"})
     List<Expense> findByGroupIdAndVoidedAtIsNotNullOrderByIdAsc(Long groupId);
 
     @EntityGraph(attributePaths = {"paidBy", "shares", "shares.participant"})

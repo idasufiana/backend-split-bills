@@ -58,7 +58,7 @@ public class SettlementService {
     public Responses.Settlement settlement(Long groupId) {
         BillGroup group = groupService.load(groupId);
         int scale = group.moneyScale();
-        List<Expense> active = expenses.findByGroupIdAndVoidedAtIsNullOrderByIdAsc(groupId);
+        List<Expense> active = expenses.findByGroupIdOrderByIdAsc(groupId);
         List<Payment> recorded = payments.findByGroupIdOrderByIdAsc(groupId);
 
         Map<Long, Ledger> ledgers = new LinkedHashMap<>();
@@ -109,7 +109,7 @@ public class SettlementService {
     public Responses.CategorySummary categorySummary(Long groupId) {
         BillGroup group = groupService.load(groupId);
         int scale = group.moneyScale();
-        List<Expense> active = expenses.findByGroupIdAndVoidedAtIsNullOrderByIdAsc(groupId);
+        List<Expense> active = expenses.findByGroupIdOrderByIdAsc(groupId);
 
         BigDecimal grandTotal = active.stream().map(Expense::getAmount)
                 .reduce(Money.zero(scale), BigDecimal::add).setScale(scale);

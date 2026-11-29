@@ -190,12 +190,8 @@ I chose pessimistic over optimistic locking because writes to one group are rare
 
 **Service charge.** It is reported for the group as a whole and is **not** added into the transfers. The brief defines it as a percentage of total expenses, but nobody in the group is the obvious recipient, so adding it to anyone's debt would make the settlement wrong.
 
-Key decisions and trade-offs
+## Submission question
 
-1. Fewest transfers vs. paying back the person who paid. The hardest choice was how to settle debts. One option is to pay back exactly the person who paid for you. The other is to use the smallest possible number of transfers. I chose the fewest transfers because it is easier for the group. The trade-off is that you may end up paying someone who never paid for you, so the settlement response shows each person's full breakdown (paid, share, payments sent and received) to make it clear why.
+> **What was the hardest design decision you made while building this, and what trade-off did you accept?**
 
-2. Leftover cents. Some amounts can't be split evenly, like 100.00 between three people. If everyone pays 33.33, one cent goes missing. I give the extra cent to the participant with the largest remainder, and on a tie to the earliest-listed participant (for an equal split, that's the first person in the list). That way the shares always add up to the full amount and the result is always the same. The trade-off is that one person pays one cent more than the others.
-
-3. H2 vs. PostgreSQL. PostgreSQL is better for real use, but I wanted a reviewer to be able to run the project with one command and no extra setup. I chose H2 as the default and kept PostgreSQL available through Docker Compose. The trade-off is that H2 doesn't behave exactly like PostgreSQL, so some database issues might not show up in the default setup.
-
-4. Service charge. The brief defines the service charge as a percentage of total expenses, but it doesn't say who pays it or who receives it. If I added it to someone's debt, the settlement would no longer add up. So it is reported separately in the settlement response and is not included in the transfers. The trade-off is that the group has to handle the service charge outside the transfer list.
+The hardest decision was how to settle debts: either everyone pays back exactly the person who paid for them, or the group settles with the fewest possible transfers. I chose the fewest transfers, because it makes settling up easier for the group. `SettlementCalculator` finds the optimal result exactly for up to 16 non-zero balances and falls back to greedy matching above that. The trade-off is that you may end up paying someone who never paid for you, which can feel confusing. To make it clear why, the settlement response shows each person's full breakdown: paid, share, payments sent and payments received.

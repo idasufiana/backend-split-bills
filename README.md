@@ -6,6 +6,11 @@ A Spring Boot REST API for groups that share costs (a trip, a flat, a team lunch
 
 Requirements: Java 17+ and Maven 3.9+, or just Docker.
 
+### With Maven
+```bash
+mvn test                 # run unit and integration tests
+mvn spring-boot:run      # start the API on http://localhost:4110
+
 ## API
 
 All bodies are JSON in `snake_case`. **Money is returned as JSON strings** (`"33.34"`) so that clients which parse JSON numbers as floats. Requests accept a string or a number.

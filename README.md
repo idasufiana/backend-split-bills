@@ -111,8 +111,8 @@ curl -s localhost:4110/api/groups/1/settlement
 {
   "group_id": 1, "currency": "USD",
   "total_expenses": "514.00",
-  "service_charge_pct": 4,
-  "service_charge_amount": "20.56",
+  "service_charge_pct": 5,
+  "service_charge_amount": "25.70",
   "settled": false, "transaction_count": 2,
   "balances": [
     {"participant_id": 1, "name": "Alice", "paid": "390.00", "share": "150.34",

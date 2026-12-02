@@ -73,8 +73,8 @@ public class ExpenseService {
     public List<Responses.Expense> list(Long groupId, ExpenseCategory category, boolean includeVoided) {
         groupService.load(groupId);
         List<Expense> found = includeVoided
-                ? expenses.findByGroupIdAndVoidedAtIsNotNullOrderByIdAsc(groupId)
-                : expenses.findByGroupIdOrderByIdAsc(groupId);
+                ? expenses.findByGroupIdOrderByIdAsc(groupId)
+                : expenses.findByGroupIdAndVoidedAtIsNullOrderByIdAsc(groupId);
         return found.stream()
                 .filter(e -> category == null || e.getCategory() == category)
                 .map(ApiMapper::expense)

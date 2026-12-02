@@ -15,7 +15,7 @@ services:
       - "4110:4110"
     environment:
       SERVER_PORT: "4110"
-      GITHUB_USERNAME: ${GITHUB_USERNAME:-idamsufiana}
+      GITHUB_USERNAME: ${GITHUB_USERNAME:-idasufiana}
       CACHE_TYPE: redis
       REDIS_HOST: redis
     volumes:

@@ -127,7 +127,7 @@ curl -s localhost:4110/api/groups/1/settlement
   "calculated_at": "2026-11-06T04:41:00Z"
 }
 ```
-(the souvenirs expense was voided and a 4% service charge.)
+(the souvenirs expense was voided and a 5% service charge.)
 
 **Record payments.** Partial payments are fine, and the next settlement is recomputed from the updated balances:
 ```bash

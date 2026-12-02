@@ -42,7 +42,7 @@ The curl commands below follow one scenario: Alice, Bob and Carol go on a weeken
 
 **Create a group** (currency defaults to `USD`; any ISO-4217 code works, and `JPY` uses whole yen):
 ```bash
-curl -s -X POST localhost:8080/api/groups -H 'Content-Type: application/json' -d '{
+curl -s -X POST localhost:4110/api/groups -H 'Content-Type: application/json' -d '{
   "name": "Bandung weekend",
   "currency": "USD",
   "participants": ["Alice", "Bob", "Carol"]
@@ -55,40 +55,40 @@ curl -s -X POST localhost:8080/api/groups -H 'Content-Type: application/json' -d
 
 **Get / list groups:**
 ```bash
-curl -s localhost:8080/api/groups/1
-curl -s localhost:8080/api/groups
+curl -s localhost:4110/api/groups/1
+curl -s localhost:4110/api/groups
 ```
 
 **Add expenses.** There are four split strategies. `split_type` defaults to `EQUAL`, and `category` defaults to `OTHER`.
 
 ```bash
 # EQUAL: omit allocations to split across everyone. 100.00 / 3 → 33.34, 33.33, 33.33
-curl -s -X POST localhost:8080/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
+curl -s -X POST localhost:4110/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
   "description": "Dinner", "amount": "100.00", "paid_by": 2, "category": "FOOD"
 }'
 
 # EQUAL among a subset
-curl -s -X POST localhost:8080/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
+curl -s -X POST localhost:4110/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
   "description": "Taxi", "amount": "24.00", "paid_by": 3, "category": "TRANSPORT",
   "allocations": [{"participant_id": 1}, {"participant_id": 3}]
 }'
 
 # SHARES: weights, e.g. nights stayed (Alice 1, Bob 2, Carol 2)
-curl -s -X POST localhost:8080/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
+curl -s -X POST localhost:4110/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
   "description": "Hotel", "amount": "300.00", "paid_by": 1, "category": "ACCOMMODATION",
   "split_type": "SHARES", "incurred_on": "2026-11-01",
   "allocations": [{"participant_id": 1, "value": 1}, {"participant_id": 2, "value": 2}, {"participant_id": 3, "value": 2}]
 }'
 
 # PERCENTAGE: values must sum to exactly 100
-curl -s -X POST localhost:8080/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
+curl -s -X POST localhost:4110/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
   "description": "Car rental", "amount": "90.00", "paid_by": 1, "category": "TRANSPORT",
   "split_type": "PERCENTAGE",
   "allocations": [{"participant_id": 1, "value": 50}, {"participant_id": 2, "value": 25}, {"participant_id": 3, "value": 25}]
 }'
 
 # EXACT: values must sum to exactly the expense amount
-curl -s -X POST localhost:8080/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
+curl -s -X POST localhost:4110/api/groups/1/expenses -H 'Content-Type: application/json' -d '{
   "description": "Souvenirs", "amount": "45.50", "paid_by": 3, "category": "OTHER",
   "split_type": "EXACT",
   "allocations": [{"participant_id": 1, "value": "10.00"}, {"participant_id": 3, "value": "35.50"}]
@@ -97,15 +97,15 @@ curl -s -X POST localhost:8080/api/groups/1/expenses -H 'Content-Type: applicati
 
 **List, filter, fetch, void:**
 ```bash
-curl -s 'localhost:8080/api/groups/1/expenses?category=TRANSPORT'
-curl -s localhost:8080/api/groups/1/expenses/1
-curl -s -X DELETE localhost:8080/api/groups/1/expenses/5 -i          # 204, voided
-curl -s 'localhost:8080/api/groups/1/expenses?include_voided=true'   # still visible, with voided_at
+curl -s 'localhost:4110/api/groups/1/expenses?category=TRANSPORT'
+curl -s localhost:4110/api/groups/1/expenses/1
+curl -s -X DELETE localhost:4110/api/groups/1/expenses/5 -i          # 204, voided
+curl -s 'localhost:4110/api/groups/1/expenses?include_voided=true'   # still visible, with voided_at
 ```
 
 **Settlement:**
 ```bash
-curl -s localhost:8080/api/groups/1/settlement
+curl -s localhost:4110/api/groups/1/settlement
 ```
 ```json
 {
@@ -131,15 +131,15 @@ curl -s localhost:8080/api/groups/1/settlement
 
 **Record payments.** Partial payments are fine, and the next settlement is recomputed from the updated balances:
 ```bash
-curl -s -X POST localhost:8080/api/groups/1/payments -H 'Content-Type: application/json' -d '{
+curl -s -X POST localhost:4110/api/groups/1/payments -H 'Content-Type: application/json' -d '{
   "from_participant_id": 3, "to_participant_id": 1, "amount": "163.83", "note": "bank transfer"
 }'
-curl -s localhost:8080/api/groups/1/payments
+curl -s localhost:4110/api/groups/1/payments
 ```
 
 **Category summary:**
 ```bash
-curl -s localhost:8080/api/groups/1/summary/categories
+curl -s localhost:4110/api/groups/1/summary/categories
 ```
 ```json
 {"group_id":1,"currency":"USD","total_expenses":"514.00","categories":[
@@ -150,7 +150,7 @@ curl -s localhost:8080/api/groups/1/summary/categories
 
 **Add a participant later.** Dave joins after the trip. Existing expenses keep their resolved shares, so he only shares in expenses created from now on:
 ```bash
-curl -s -X POST localhost:8080/api/groups/1/participants -H 'Content-Type: application/json' -d '{"name": "Dave"}'
+curl -s -X POST localhost:4110/api/groups/1/participants -H 'Content-Type: application/json' -d '{"name": "Dave"}'
 ```
 
 ---

@@ -19,7 +19,7 @@ COPY --from=builder --chown=app:app /app/target/*.jar app.jar
 
 USER app
 
-ENV SERVER_PORT=8080
-EXPOSE 8080
+ENV SERVER_PORT=4110
+EXPOSE 4110
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

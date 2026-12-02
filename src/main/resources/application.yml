@@ -13,7 +13,7 @@ spring:
     password: ""
   h2:
     console:
-      # Browse the tables at http://localhost:8080/h2-console (JDBC URL: jdbc:h2:file:./data/settleup, user: sa)
+      # Browse the tables at http://localhost:4110/h2-console (JDBC URL: jdbc:h2:file:./data/settleup, user: sa)
       enabled: true
   jpa:
     open-in-view: false
@@ -43,4 +43,4 @@ spring:
       enabled: true
 
 server:
-  port: 8080
+  port: 4110

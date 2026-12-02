@@ -12,9 +12,9 @@ services:
   app:
     build: .
     ports:
-      - "8080:8080"
+      - "4110:4110"
     environment:
-      SERVER_PORT: "8080"
+      SERVER_PORT: "4110"
       GITHUB_USERNAME: ${GITHUB_USERNAME:-idamsufiana}
       CACHE_TYPE: redis
       REDIS_HOST: redis

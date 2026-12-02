@@ -1,11 +1,11 @@
 {
   "info": {
     "name": "SettleUp API",
-    "description": "Contoh lengkap skenario liburan Alice, Bob, Carol.\n\nCara pakai: jalankan aplikasi (http://localhost:8080), lalu klik kanan collection → Run collection, atau jalankan request satu per satu sesuai urutan. Request 'Buat grup' otomatis menyimpan groupId, aliceId, bobId, carolId ke variabel collection, jadi request berikutnya langsung pakai ID yang benar.",
+    "description": "Contoh lengkap skenario liburan Alice, Bob, Carol.\n\nCara pakai: jalankan aplikasi (http://localhost:4110), lalu klik kanan collection → Run collection, atau jalankan request satu per satu sesuai urutan. Request 'Buat grup' otomatis menyimpan groupId, aliceId, bobId, carolId ke variabel collection, jadi request berikutnya langsung pakai ID yang benar.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "baseUrl", "value": "http://localhost:4110" },
     { "key": "groupId", "value": "" },
     { "key": "aliceId", "value": "" },
     { "key": "bobId", "value": "" },

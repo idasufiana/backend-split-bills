@@ -10,6 +10,22 @@ Requirements: Java 17+ and Maven 3.9+, or just Docker.
 ```bash
 mvn test                 # run unit and integration tests
 mvn spring-boot:run      # start the API on http://localhost:4110
+```
+
+### With Docker
+```bash
+docker build -t settleup .
+docker run -p 4110:4110 settleup
+```
+
+### With Docker Compose (app + Redis cache)
+```bash
+docker compose up --build
+
+## Personalization
+- GitHub username: `idasufiana`
+- Unicode sum: 105+100+97+115+117+102+105+97+110+97 = 1045
+- service_charge_pct = 1045 % 10 = **5** (5%)
 
 ## API
 
@@ -184,7 +200,6 @@ I chose pessimistic over optimistic locking because writes to one group are rare
 - Values are stored as typed JSON with no Java serialization, so they're readable in `redis-cli`.
 - Entries also expire after a TTL as a safety net.
 - **Redis is optional.** Cache errors are logged and the request falls through to the database, so an outage makes responses slower but never wrong or failing.
-- Because H2 here is in-memory, the caches are cleared on startup, so a new "group 1" is never served a previous run's numbers. With a persistent database this step should be removed.
 
 **Audit trail.** Expenses and payments carry `created_at`, and expenses keep an optional `incurred_on` date. Expenses are voided rather than deleted, so `?include_voided=true` shows the full history. Timestamps come from an injected `Clock`.
 
